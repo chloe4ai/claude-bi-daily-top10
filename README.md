@@ -92,10 +92,10 @@ Gmail 会给群组发一封确认邮件，需要有人点里面的链接。两�
 还是在 Gmail 的设置页：
 
 1. 点「过滤器和屏蔽的地址」（Filters and Blocked Addresses）标签 →「创建新过滤器」（Create a new filter）。
-2. 在第一栏「发件人」（From）里填域名，其他栏留空：
+2. 在第一栏「发件人」（From）里填 BI 发 newsletter 的地址，其他栏留空：
 
    ```
-   businessinsider.com
+   newsletter@email.businessinsider.com
    ```
 
 3. 点右下角「创建过滤器」（Create filter），不是蓝色的 Search。
@@ -105,11 +105,13 @@ Gmail 会给群组发一封确认邮件，需要有人点里面的链接。两�
 建好后，过滤器列表里会多出这样一条：
 
 ```
-Matches: from:(businessinsider.com)
+Matches: from:(newsletter@email.businessinsider.com)
 Do this: Forward to 你的群组@googlegroups.com
 ```
 
-关于「发件人」那一栏：不用填完整邮箱，填域名就能匹配 BI 用的所有发件地址（newsletter、订阅通知等）。这也意味着密码重置和付款收据会一起转给群里。只想转 newsletter 的话，改填 `newsletter@email.businessinsider.com`。
+**不要只填域名 `businessinsider.com`。** BI 的账号邮件（购买确认、订阅变更、促销）是从 `subscriptions@` 开头的地址发的，只填域名会把这些也转给群里所有人。填上面这个完整地址，就只转 newsletter。
+
+建完后回到「转发和 POP/IMAP」标签检查一下：最上面的「转发」（Forwarding）那一栏不应该选中群组地址。那个开关是转发**所有**来信的，添加转发地址时不会自动打开，但值得确认一眼。
 
 过滤器只对新邮件生效。BI Today 一般在美西时间凌晨 3:30 左右发，第二天早上让一个成员看看邮箱，就知道通没通。
 
