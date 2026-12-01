@@ -18,8 +18,10 @@ Business Insider（下面简称 BI）一天发几十上百篇文章，大部分�
 整条链路是这样的：
 
 ```
-BI newsletter  →  你的 Gmail  →  Claude（Gmail 连接器）  →  每日 Top 10 简报
+BI newsletter  →  收信邮箱  →  Google Group  →  每个人的 Gmail  →  各自的 Claude  →  各自的 Top 10
 ```
+
+只有你一个人用的话，中间的 Google Group 可以省掉，newsletter 直接进你的 Gmail 就行。
 
 ## 需要准备什么
 
@@ -33,14 +35,64 @@ BI newsletter  →  你的 Gmail  →  Claude（Gmail 连接器）  →  每日 
 ## 第一步：让 BI newsletter 进你的 Gmail
 
 1. 登录 BI，打开 newsletter 设置页，勾选你想收的 newsletter。至少订「Business Insider Today」，它每天一封，包含头条、Markets / Tech / Business 各三条和其他新闻。
-2. 等第二天，在 Gmail 里搜 `from:businessinsider.com`，确认收到了。
+2. 等第二天，在收信邮箱里搜 `from:businessinsider.com`，确认收到了。
 
-如果订阅 newsletter 的邮箱不是你平时连 Claude 的那个 Gmail，就在收信的邮箱里设自动转发：
+只有你一个人用，而且收信邮箱就是你连 Claude 的那个 Gmail，这一步到这里就完了，直接看第二步。
 
-1. Gmail 设置 →「转发和 POP/IMAP」→ 添加转发地址，填你自己的 Gmail，去那个邮箱点确认邮件。
-2. Gmail 设置 →「过滤器和屏蔽的地址」→ 新建过滤器，发件人填 `businessinsider.com`，操作选「转发给」刚才的地址。
+### 几个人一起看：用 Google Group 分发
 
-自动转发的邮件发件人不变，后面的搜索条件照样能用。
+几个人想各自用自己的 Claude 读同一份 newsletter 时，不要给每个人单独设转发。建一个 Google Group，收信邮箱只转发给群组地址，群组再发给所有成员。以后加人减人只动群组，转发规则不用改。
+
+下面的操作由管收信邮箱的那个人做一次。
+
+**1. 建群组**
+
+用收信邮箱的 Google 账号登录 [groups.google.com](https://groups.google.com) → 创建群组，得到一个 `你的群组@googlegroups.com` 地址。
+
+**2. 改权限**（群组设置 → 常规）
+
+| 设置项 | 改成 | 为什么 |
+|---|---|---|
+| 谁可以发帖 | 网络上的任何人 | 转发来的邮件发件人是 BI，不是群成员。不改会被拒收 |
+| 谁可以加入 | 仅受邀用户 | 不让陌生人进来 |
+| 谁可以查看对话 | 群组成员 | 同上 |
+| 谁可以看到群组 | 群组成员 | 同上 |
+
+**3. 把收信邮箱自己设成「不接收邮件」**
+
+收信邮箱是群主，本身也在成员列表里。在「成员」页把它的订阅方式改成「不接收邮件」。否则转出去的邮件会回到它自己这里，可能再被转发一次，形成循环。
+
+**4. 加成员**
+
+把每个人的 Gmail 加进群组，订阅方式选「每封邮件」。
+
+**5. 在收信邮箱里添加转发地址**
+
+Gmail 设置 →「转发和 POP/IMAP」→ 添加转发地址，填群组地址。Gmail 的确认邮件会发到群里，所有成员都会收到，任何一个人点里面的确认链接就行。
+
+等了几分钟没人收到确认邮件，多半是第 2 步的发帖权限没改，或者邮件被群组拦成了待审核，去群组的「待处理」里放行。
+
+**6. 建过滤器**
+
+Gmail 设置 →「过滤器和屏蔽的地址」→ 新建过滤器，「包含字词」一栏填：
+
+```
+from:businessinsider.com -list:你的群组@googlegroups.com
+```
+
+操作选「转发给」群组地址。后半段 `-list:` 是防循环的保险。
+
+**成员这边要知道的两件事**
+
+- 经过群组转发后，邮件的发件人可能被改写成「Business Insider via 群组名」，地址变成群组地址。所以成员在 Gmail 里搜邮件时，用下面这个两种情况都能搜到的条件：
+
+  ```
+  {from:businessinsider.com list:你的群组@googlegroups.com} newer_than:2d
+  ```
+
+- 邮件里带着订阅账号的管理链接。不要点退订，否则所有人都收不到。
+
+群组地址不要外传。因为开了「任何人可发帖」，地址泄露出去会收到垃圾邮件。
 
 ## 第二步：把 Gmail 连到 Claude
 
@@ -49,6 +101,8 @@ BI newsletter  →  你的 Gmail  →  Claude（Gmail 连接器）  →  每日 
 3. 新开一个对话测一下：
 
    > 在我的 Gmail 里搜 `from:businessinsider.com newer_than:2d`，告诉我搜到几封、标题分别是什么。
+
+   通过 Google Group 收信的，把搜索条件换成 `{from:businessinsider.com list:你的群组@googlegroups.com} newer_than:2d`。
 
 能列出邮件标题，access 就算通了。
 

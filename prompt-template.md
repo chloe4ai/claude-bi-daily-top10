@@ -15,7 +15,7 @@
 
 ## 怎么取内容
 只从我的 Gmail 读 BI 的 newsletter，不要打开 BI 网站。
-1. 在 Gmail 里搜：from:businessinsider.com newer_than:2d。跳过订阅促销类邮件，重点读每天的「Today」日报和其他 newsletter。
+1. 在 Gmail 里搜：【直接收 newsletter 的用 from:businessinsider.com newer_than:2d；通过 Google Group 收的用 {from:businessinsider.com list:你的群组@googlegroups.com} newer_than:2d】。同一封邮件收到两份时只算一份。跳过订阅促销类邮件，重点读每天的「Today」日报和其他 newsletter。
 2. 读邮件正文，筛出约 15–20 个候选。
 3. 关键事实只能来自邮件原文，不要编造。邮件里只有标题的，照实写「只有标题，细节邮件里没有」。
 4. 如果今天没收到 BI newsletter，在简报开头写明，不要转去 BI 网站读，也不要用别的来源凑数。
