@@ -45,42 +45,73 @@ BI newsletter  →  收信邮箱  →  Google Group  →  每个人的 Gmail  �
 
 下面的操作由管收信邮箱的那个人做一次。
 
+界面语言是英文的话，按括号里的英文名字找按钮。
+
 **1. 建群组**
 
-用收信邮箱的 Google 账号登录 [groups.google.com](https://groups.google.com) → 创建群组，得到一个 `你的群组@googlegroups.com` 地址。
+用收信邮箱的 Google 账号登录 [groups.google.com](https://groups.google.com) → 创建群组（Create group），得到一个 `你的群组@googlegroups.com` 地址。
 
-**2. 改权限**（群组设置 → 常规）
+**2. 允许群组收外部邮件**
+
+打开群组 → 左边栏点「群组设置」（Group settings）→「常规」（General）。这个页面很长，一直往下滚，找到下面几行：
 
 | 设置项 | 改成 | 为什么 |
 |---|---|---|
-| 谁可以发帖 | 网络上的任何人 | 转发来的邮件发件人是 BI，不是群成员。不改会被拒收 |
-| 谁可以加入 | 仅受邀用户 | 不让陌生人进来 |
-| 谁可以查看对话 | 群组成员 | 同上 |
-| 谁可以看到群组 | 群组成员 | 同上 |
+| 谁可以发帖（Who can post） | 网络上的任何人（Anyone on the web） | 转发来的邮件发件人是 BI，不是群成员。不改会被拒收，这一项必须改 |
+| 谁可以加入（Who can join group） | 仅受邀用户（Invited users only） | 不让陌生人进来 |
+| 谁可以查看对话（Who can view conversations） | 群组成员（Group members） | 同上 |
+
+滚到页面最底下点「保存更改」（Save changes）。
 
 **3. 把收信邮箱自己设成「不接收邮件」**
 
-收信邮箱是群主，本身也在成员列表里。在「成员」页把它的订阅方式改成「不接收邮件」。否则转出去的邮件会回到它自己这里，可能再被转发一次，形成循环。
+左边栏点「成员」（Members）。收信邮箱是群主，本身就在列表里。在它那一行的「订阅」（Subscription）一列，把「每封邮件」（Each email）改成「不接收邮件」（No email）。改完自动保存。
+
+不改的话，转出去的邮件会绕一圈回到收信邮箱自己这里。
 
 **4. 加成员**
 
-把每个人的 Gmail 加进群组，订阅方式选「每封邮件」。
+还是在「成员」页，点「添加成员」（Add members），填每个人的 Gmail。订阅方式保持「每封邮件」（Each email）。
 
 **5. 在收信邮箱里添加转发地址**
 
-Gmail 设置 →「转发和 POP/IMAP」→ 添加转发地址，填群组地址。Gmail 的确认邮件会发到群里，所有成员都会收到，任何一个人点里面的确认链接就行。
+打开收信邮箱的 Gmail：
 
-等了几分钟没人收到确认邮件，多半是第 2 步的发帖权限没改，或者邮件被群组拦成了待审核，去群组的「待处理」里放行。
+1. 右上角齿轮 →「查看所有设置」（See all settings）→「转发和 POP/IMAP」（Forwarding and POP/IMAP）标签。
+2. 点「添加转发地址」（Add a forwarding address），填群组地址，一路点 Next → Proceed → OK。
+
+Gmail 会给群组发一封确认邮件，需要有人点里面的链接。两种办法都行：
+
+- **自己点**：回到 Google Groups 的群组页面，点左边的「对话」（Conversations）。如果左边显示数字 1 但右边是空的，刷新一下页面。点开那封标题带 Gmail Forwarding Confirmation 的邮件，点里面的长链接，再点 Confirm。
+- **让成员点**：已经在群里的成员邮箱里也会收到同一封邮件，任何一个人点链接都算数。
+
+对话里没有这封邮件的话，看一眼它下面的「待处理」（Pending），有就勾选并点 Approve。两处都没有，多半是第 2 步的发帖权限没保存成功。
 
 **6. 建过滤器**
 
-Gmail 设置 →「过滤器和屏蔽的地址」→ 新建过滤器，「包含字词」一栏填：
+还是在 Gmail 的设置页：
+
+1. 点「过滤器和屏蔽的地址」（Filters and Blocked Addresses）标签 →「创建新过滤器」（Create a new filter）。
+2. 在第一栏「发件人」（From）里填域名，其他栏留空：
+
+   ```
+   businessinsider.com
+   ```
+
+3. 点右下角「创建过滤器」（Create filter），不是蓝色的 Search。
+4. 勾选「转发给」（Forward it to:），在旁边的下拉框里选群组地址。下拉框里没有群组地址，说明第 5 步的确认还没完成。
+5. 再点一次「创建过滤器」（Create filter）。
+
+建好后，过滤器列表里会多出这样一条：
 
 ```
-from:businessinsider.com -list:你的群组@googlegroups.com
+Matches: from:(businessinsider.com)
+Do this: Forward to 你的群组@googlegroups.com
 ```
 
-操作选「转发给」群组地址。后半段 `-list:` 是防循环的保险。
+关于「发件人」那一栏：不用填完整邮箱，填域名就能匹配 BI 用的所有发件地址（newsletter、订阅通知等）。这也意味着密码重置和付款收据会一起转给群里。只想转 newsletter 的话，改填 `newsletter@email.businessinsider.com`。
+
+过滤器只对新邮件生效。BI Today 一般在美西时间凌晨 3:30 左右发，第二天早上让一个成员看看邮箱，就知道通没通。
 
 **成员这边要知道的两件事**
 
